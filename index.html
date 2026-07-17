@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ruth Kintan | Music &amp; Code</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#ce0e59",
+                    "tertiary": "#bc004f",
+                    "surface-container-low": "#f5f3f3",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#4d4447",
+                    "primary-fixed": "#f4dce4",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#d0c3c7",
+                    "on-secondary": "#ffffff",
+                    "primary": "#6b5a60",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-tertiary-fixed-variant": "#90003b",
+                    "on-primary-fixed-variant": "#524249",
+                    "on-primary-container": "#76646b",
+                    "tertiary-fixed": "#ffd9de",
+                    "surface-tint": "#6b5a60",
+                    "surface": "#fbf9f8",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#d7c1c8",
+                    "tertiary-container": "#ffe4e7",
+                    "primary-fixed-dim": "#d7c1c8",
+                    "on-primary-fixed": "#25181e",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "secondary": "#5d5f5f",
+                    "surface-container-highest": "#e4e2e2",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#454747",
+                    "on-tertiary-fixed": "#3f0016",
+                    "primary-container": "#fce4ec",
+                    "surface-dim": "#dbd9d9",
+                    "inverse-surface": "#303030",
+                    "tertiary-fixed-dim": "#ffb2bf",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "surface-bright": "#fbf9f8",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "surface-variant": "#e4e2e2",
+                    "on-secondary-container": "#616363",
+                    "surface-container-high": "#eae8e7",
+                    "on-surface": "#1b1c1c",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#dfe0e0",
+                    "outline": "#7f7478",
+                    "surface-container": "#efeded",
+                    "on-background": "#1b1c1c",
+                    "inverse-on-surface": "#f2f0f0",
+                    "background": "#fbf9f8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "section-padding-desktop": "120px",
+                    "container-max": "1200px",
+                    "gutter": "24px",
+                    "section-padding-mobile": "64px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .music-hover:hover .overlay {
+            opacity: 1;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .floating-anim {
+            animation: floating 6s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container-lowest/80 backdrop-blur-xl shadow-sm">
+<nav class="flex justify-between items-center px-gutter md:px-section-padding-desktop py-4 max-w-container-max mx-auto">
+<div class="font-display-lg text-display-lg-mobile md:text-headline-md text-tertiary tracking-tight font-extrabold">
+                Ruth Kintan
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-tertiary border-b-2 border-tertiary pb-1 font-bold font-label-md text-label-md" href="#home">Home</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200 font-label-md text-label-md" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200 font-label-md text-label-md" href="#music">Music</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200 font-label-md text-label-md" href="#coding">Coding</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200 font-label-md text-label-md" href="#contact">Contact</a>
+<button class="bg-tertiary text-white px-6 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-all duration-300 scale-95 active:scale-90">
+                    Let's Chat
+                </button>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-tertiary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 overflow-hidden" id="home">
+<!-- Background Shader -->
+
+<div class="relative z-10 max-w-container-max mx-auto px-gutter grid md:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<div class="inline-block px-4 py-1 bg-primary-container text-tertiary rounded-full font-label-md text-label-md">
+                        Digital Creator &amp; Musician
+                    </div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">
+                        Hi, I'm Ruth Kintan. Making <span class="text-tertiary italic">music</span> by day, writing <span class="text-primary italic">code</span> by night.
+                    </h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-lg">
+                        A high school student weaving melodies and algorithms together to create beautiful digital experiences.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-tertiary text-white px-8 py-4 rounded-xl font-label-md text-label-md shadow-[0_4px_30px_rgba(216,27,96,0.2)] hover:scale-105 transition-transform duration-300">
+                            Dengarkan Musikku
+                        </button>
+<button class="border-2 border-tertiary text-tertiary px-8 py-4 rounded-xl font-label-md text-label-md hover:bg-tertiary/5 transition-all duration-300">
+                            Coding Journey
+                        </button>
+</div>
+</div>
+<div class="relative flex justify-center floating-anim">
+<div class="w-72 h-72 md:w-[450px] md:h-[450px] rounded-full overflow-hidden border-[12px] border-white shadow-[0_20px_50px_rgba(216,27,96,0.15)] bg-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A soft, professional portrait of a young Asian girl with a creative and friendly expression. She is wearing a stylish pastel pink outfit, sitting in a bright, sunlit studio filled with musical instruments and a laptop. The lighting is ethereal and high-key, maintaining a clean light-mode aesthetic with a warm rose gold glow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbBIwxi4qbnm53nV5EAwJGeKq0bZogx3OeBKPz5f-XzBeptR8EYMIa9Ejz_mnNaTJtsQPL-c9oJp-5m5Y13YsMDpbuvA-s_BO0gLciQTODcsdgHt-iRXJ-nqKQsyq9mwBZ_gBEhJDAg8RyMcVi9WtueBmUXQqGASWKQ4zWF8coif9ewWtSsJ3niFG2xte6tSYJAtTwHnOpPASd3Jj2iokGg73qpcpbJE7eilunZqUL6yqj6UBakz0_xiK4O4UB_CpcQ_MfJXMi8p_u"/>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-tertiary-container rounded-2xl -z-10 rotate-12"></div>
+<div class="absolute -top-6 -left-6 w-24 h-24 bg-primary-container rounded-full -z-10 opacity-50"></div>
+</div>
+</div>
+</section>
+<!-- About Me Section -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface-container-low" id="about">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-4 pt-8">
+<div class="rounded-2xl overflow-hidden shadow-lg h-64">
+<img class="w-full h-full object-cover" data-alt="A close-up shot of a piano keyboard with delicate female hands playing a chord. The scene is bathed in soft, warm morning light, highlighting the dust motes in the air and the elegant texture of the ivory keys. The color palette is composed of soft pinks and creams, creating a serene and artistic atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPMKjxsypfCtyVJv_B9LX9xwVkqcEcPYOsK8JSpnWyzC96vPWzjCbGCZ0DGBtLKq-_wxYvWmdqYJvOKuylr2eGxXT6ojBdoEpkK1sD6LF1c5OdKupbRN3JOHFpTvWzcbV0Cd9lHrAnTXK_z-udF_UQ-ZMJQ-YwozDF4VtRhWWSeT5HKaBco3jZMslm3a3frhjlSF4C6MUUuwiKBi6EMS55_9qG4hjZg--2Ugyl67HyLRh598tw0-YwEGV1vmMlhwWdGQYEeJJPYThO"/>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary text-3xl mb-2">auto_awesome</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Creative Soul</h4>
+<p class="text-body-md text-secondary mt-2">Harmonizing rhythm and logic.</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-tertiary p-6 rounded-2xl shadow-lg text-white">
+<span class="material-symbols-outlined text-white text-3xl mb-2">code</span>
+<h4 class="font-headline-sm text-headline-sm">Future Dev</h4>
+<p class="text-white/80 text-body-md mt-2">Exploring the world of web craft.</p>
+</div>
+<div class="rounded-2xl overflow-hidden shadow-lg h-64">
+<img class="w-full h-full object-cover" data-alt="A minimalist workspace featuring a white laptop, a rose-colored mechanical keyboard, and a small vase with pink flowers. A pair of studio headphones rests on the desk. The background is a clean white wall with a soft ambient pink glow, embodying a 'soft creative' and feminine coding environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTXJXdjk0wwoZqkHFD__sCziuJkU4u8J2xhf-9Zas0A5OCNp37kl_sgQs9v_wYU1owUMDN1SUIAnBUr0wrW_YXhe7v1NtsWazRCht4_tFvYdITzZ8UEcUEjFsTDRk6e4DZBkbSZtPb-3HgE_yvqXV5dKMOz4oMJUAwwrBNGmZ8G2Fnt0EvOFkoq0KnVU3U-2lIP2Ee7LiE_alYPacf3ohyZ7eg8_h_F-Z1unCvGNee9_nwT2EB_NK7fAlFIxlVMAg1y1yE425b1-o3"/>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-tertiary mb-2">The Story So Far</h2>
+<h3 class="font-display-lg text-display-lg-mobile md:text-headline-md text-on-surface">A dreamer with a keyboard and a guitar.</h3>
+</div>
+<p class="font-body-lg text-body-lg text-secondary">
+                            I'm currently navigating the exciting halls of high school while diving deep into two worlds that seem different but feel the same to me: Music and Coding. For me, a well-written line of code has as much melody as a perfectly timed bridge in a song.
+                        </p>
+<p class="font-body-lg text-body-lg text-secondary">
+                            Starting as a self-taught learner, I’ve spent my nights slicing landing pages and my days rehearsing performances. My goal is to build digital spaces that don't just work, but sing.
+                        </p>
+<div class="pt-4 grid grid-cols-3 gap-4">
+<div class="text-center">
+<div class="text-tertiary font-bold text-headline-md">15+</div>
+<div class="text-label-md text-secondary uppercase">Originals</div>
+</div>
+<div class="text-center">
+<div class="text-tertiary font-bold text-headline-md">10+</div>
+<div class="text-label-md text-secondary uppercase">Projects</div>
+</div>
+<div class="text-center">
+<div class="text-tertiary font-bold text-headline-md">2y</div>
+<div class="text-label-md text-secondary uppercase">Experience</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Music Portfolio -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop" id="music">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-tertiary mb-4">Music Portfolio</h2>
+<p class="text-body-lg text-secondary max-w-2xl mx-auto">Selected performances and original compositions that define my musical journey.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+<!-- Music Card 1 -->
+<div class="group relative bg-white rounded-xl overflow-hidden shadow-[0_10px_40px_rgba(216,27,96,0.05)] border border-outline-variant hover:-translate-y-2 transition-all duration-300">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A cinematic video thumbnail of a young female musician performing on an outdoor stage at dusk. The stage is lit with warm fairy lights and a soft pink spotlight. She is playing an acoustic guitar and singing passionately into a professional microphone. The background is a soft-focus city skyline at twilight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWhgllLDGJe6X__mKO3CJDhqiBz3gH6KLXmLS4Jlnm8QuwB1DSPXjSc-bpE0XQj99UMM5HBdkWZ3cwcl_PLS0WdaH_Nl4csMruVS-2ZzdYUgPnnm10g0k0LEXcGvZR8Ppy90-h0RQj1xXw-CdPOMW9QmkZX2rZuiEEx2LgVSbOUcnJxNtUtASfBTYj88-_-4k57T6uy2Je7P2L-JwbFsC7F88GpPlJxJrkX7YJte2ZnOF9OdAa33pQpXPD_QeNEtUObEy8UG22cKj-"/>
+<div class="absolute inset-0 bg-tertiary/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined text-white text-6xl" data-weight="fill">play_circle</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">"Midnight Melodies"</h4>
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Acoustic</span>
+</div>
+<p class="text-body-md text-secondary line-clamp-2">A soothing acoustic performance recorded live at the school festival.</p>
+</div>
+</div>
+<!-- Music Card 2 -->
+<div class="group relative bg-white rounded-xl overflow-hidden shadow-[0_10px_40px_rgba(216,27,96,0.05)] border border-outline-variant hover:-translate-y-2 transition-all duration-300">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A creative high-quality photography shot of a professional studio recording session. A high-end condenser microphone is in focus in the foreground, while a young female singer is blurred in the background, wearing headphones and looking at a lyric sheet. The studio is illuminated by a soft, diffused rose gold light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMko0c3L2fu3HHxphbO_ftT7DY_93YfqbnrYH5pcU31ti3HbTI2WU9eE0YE-A0AM9WTQ7wRmyeFM2Pv-L01sONt6KszQlzJl9BqkTGUg3fEdSsC_OL3kAeAr4l7csTAJ1C8iGuXLJ3fVIo7lRJtrwfsYCuEE06Ry4_DNVIMlgB-Cm5trHVLkCK4PdnACqjHmALAPlJIgc0kd6xgT7_tSEOhP1o2Rdup0YLxLRShwEs4VFVnDRgImCL9OBIIiZqjdbFFpwGnMLYk_YY"/>
+<div class="absolute inset-0 bg-tertiary/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined text-white text-6xl" data-weight="fill">play_circle</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Echoes of Spring</h4>
+<span class="px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Original</span>
+</div>
+<p class="text-body-md text-secondary line-clamp-2">My first fully produced single exploring the themes of growth and change.</p>
+</div>
+</div>
+<!-- Audio Player Interactive -->
+<div class="bg-primary-container/30 p-8 rounded-xl border border-primary-container flex flex-col justify-center gap-6">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-lg bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-3xl">music_note</span>
+</div>
+<div>
+<h5 class="font-headline-sm text-headline-sm text-on-surface">Now Playing</h5>
+<p class="text-body-md text-tertiary">Dreamers Anthem (Demo)</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="h-1 bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-1/3 rounded-full"></div>
+</div>
+<div class="flex justify-between text-[12px] font-bold text-secondary">
+<span>1:12</span>
+<span>3:45</span>
+</div>
+</div>
+<div class="flex justify-center items-center gap-8">
+<button class="text-secondary hover:text-tertiary transition-colors"><span class="material-symbols-outlined">skip_previous</span></button>
+<button class="w-12 h-12 bg-tertiary text-white rounded-full flex items-center justify-center hover:scale-105 transition-transform"><span class="material-symbols-outlined" data-weight="fill">play_arrow</span></button>
+<button class="text-secondary hover:text-tertiary transition-colors"><span class="material-symbols-outlined">skip_next</span></button>
+</div>
+</div>
+</div>
+<!-- Small Gallery Grid -->
+<div class="columns-2 md:columns-4 gap-4 space-y-4">
+<div class="rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-md transition-shadow">
+<img class="w-full object-cover" data-alt="A candid photo of Ruth Kintan laughing while tuning her guitar. She is in a cozy, sunlit room with plants in the background. The photo has a soft, warm film-like grain and pastel colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2rG_tqko-8SnFPUTy71opPTgv1cxje8jyi7C4i3WvDS13aDkAGvUm6mwCWpXAEF_9bSMeu-CbJDMtNztvB_bfIBTt7meuSnd9RcKohv0vLDSlVo3tcFJrE9gQQkT_6GTfWL3IVcKlKACTM7Lfpa5AK_fkQqxLzZgTmc3qfuMWsGUjhtRIoyYtjVVDPV7gIDoZHs-3JOpljwbI__GVoTSeMXJkc1hDCYuy_jbjJnnstKGnaxa_Tl78w0XPQlUymkfoXgXDOKCo-ni-"/>
+</div>
+<div class="rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-md transition-shadow">
+<img class="w-full object-cover" data-alt="A close-up artistic shot of a sheet music folder with hand-written annotations in pink ink. A rose gold pen rests on top of the sheet. The aesthetic is clean and academically artistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4erhHWHvyVa2yfO2EPEUFk3DKAj5i1LUiEIB4yh9xW9ugWLjVNUhBijI_0g8aRYlGbxFt5CQ6AEAwj11gxNVKvXjLxH6vUzd1art4rahieSanSm6BgUd_QsPfB50PmdFh0Q-dr5cEXhTKNr0qmlZqH8G0AROLBu5cxmBZnkJPDFXgrhTHnK_tYVMcn5Ze0q513lJn_qmKVE5N61Ce9pGYGIwLeBa2wlMBjiXvEq62LmJ0y4eRXmxOQgIMatD6hwVJ2TNGchvkbfjl"/>
+</div>
+<div class="rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-md transition-shadow">
+<img class="w-full object-cover" data-alt="A wide shot of a small cafe performance. People are sitting at small tables with warm drinks, watching Ruth perform in a corner lit by a single spotlight. The mood is intimate and cozy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIMGSOvQRzf2ZS_MMUXQY5THT7_jbGi87T5T0bJJQL1ym7WCh3D0-kl1QGoRxWQ_fyxyAWRMS61rTsZ2r-SWwXeeqnK6zbJpTGoHXKmX3s3dJPAnplFnliV_QxO90qJazqavt9kUhlbmyDxtv6aI5MFYsEy9_FfJcplYerKzvIBp5m86tC0RQQySuxwCAvM73k5hk-36f5fwSs9TD3i9dlDxOmy2UpNPA-wOkWALv2q88G_5rej58LOmlkaw9t24_JiLCTevVIy-px"/>
+</div>
+<div class="rounded-xl overflow-hidden break-inside-avoid shadow-sm hover:shadow-md transition-shadow">
+<img class="w-full object-cover" data-alt="An abstract photo of colorful sound waves displayed on a monitor in a dark music studio, reflecting pink and purple light onto the desk surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCai11-EBe_-pY9Eank5z5wSU6n0DTZeAsc_XTjcPsbAne04M-jw_Akp3B3bObHlw_gYq-n4YtzSBvrEiKm0oD9sOLNY9k2Wdb1r1EB_HS9J-tPn3iJPR4Ggf8AVyZ6ztMPFZB3yykJwb4GFFo6R8fx_7VXf1xUHy2uNE5YL4E8UtlPIJqfpuKIdTTX8JzSx_ceo5GnTt6LZBakHJ8qO0zDA67xN0rAskSnMqXYKvmiZohY439N7ppQMHGbcttnvfrdISlae41-LiEB"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Coding Journey Carousel -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface overflow-hidden" id="coding">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<h2 class="font-headline-md text-headline-md text-tertiary mb-2">Coding Journey</h2>
+<h3 class="font-display-lg text-display-lg-mobile md:text-headline-md text-on-surface">Step-by-step into the digital world.</h3>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-tertiary text-tertiary flex items-center justify-center hover:bg-tertiary hover:text-white transition-all duration-300" id="prevBtn">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-tertiary text-tertiary flex items-center justify-center hover:bg-tertiary hover:text-white transition-all duration-300" id="nextBtn">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<div class="carousel-track gap-8" id="carousel">
+<!-- Slide 1 -->
+<div class="min-w-full md:min-w-[calc(100%-32px)] lg:min-w-[calc(50%-16px)] glass-card rounded-3xl p-8 flex flex-col gap-6 shadow-sm border border-primary-container/20">
+<div class="bg-white rounded-xl p-6 shadow-inner border border-outline-variant font-mono text-sm h-64 overflow-hidden relative group">
+<div class="flex gap-2 mb-4">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-amber-400"></div>
+<div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+</div>
+<code class="text-primary block">
+                                    &lt;html&gt;<br/>
+                                      &lt;body&gt;<br/>
+                                        &lt;h1&gt;Hello World!&lt;/h1&gt;<br/>
+                                        &lt;p&gt;My first line of code...&lt;/p&gt;<br/>
+                                      &lt;/body&gt;<br/>
+                                    &lt;/html&gt;
+                                </code>
+<div class="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent flex items-end p-4">
+<span class="text-tertiary font-bold text-label-md">Project Pertamaku</span>
+</div>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Project Pertamaku: Struktur Dasar HTML</h4>
+<p class="text-body-md text-secondary">Dimana semuanya dimulai. Belajar memahami bagaimana elemen-elemen web disusun agar bisa dibaca oleh browser.</p>
+</div>
+</div>
+<!-- Slide 2 -->
+<div class="min-w-full md:min-w-[calc(100%-32px)] lg:min-w-[calc(50%-16px)] glass-card rounded-3xl p-8 flex flex-col gap-6 shadow-sm border border-primary-container/20">
+<div class="bg-white rounded-xl p-6 shadow-inner border border-outline-variant h-64 flex items-center justify-center">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-full bg-tertiary shadow-lg ring-4 ring-tertiary/20"></div>
+<div class="w-16 h-16 rounded-full bg-primary-container shadow-lg ring-4 ring-primary-container/20"></div>
+<div class="w-16 h-16 rounded-full bg-tertiary-container shadow-lg ring-4 ring-tertiary-container/20"></div>
+<div class="w-16 h-16 rounded-full bg-rose-200 shadow-lg ring-4 ring-rose-200/20"></div>
+</div>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Mengenal CSS: Bermain dengan Warna Pink</h4>
+<p class="text-body-md text-secondary">Eksplorasi estetika melalui CSS. Belajar bagaimana mengatur layout, warna, dan tipografi agar web terlihat cantik.</p>
+</div>
+</div>
+<!-- Slide 3 -->
+<div class="min-w-full md:min-w-[calc(100%-32px)] lg:min-w-[calc(50%-16px)] glass-card rounded-3xl p-8 flex flex-col gap-6 shadow-sm border border-primary-container/20">
+<div class="bg-white rounded-xl p-4 shadow-inner border border-outline-variant h-64 overflow-hidden">
+<div class="w-full h-full rounded-lg bg-surface border border-outline-variant overflow-hidden">
+<div class="h-6 bg-outline-variant w-full"></div>
+<div class="p-4 space-y-3">
+<div class="w-1/2 h-2 bg-primary-container rounded"></div>
+<div class="w-full h-32 bg-secondary-container rounded-lg"></div>
+<div class="w-3/4 h-2 bg-outline-variant rounded"></div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Slicing Landing Page Sederhana</h4>
+<p class="text-body-md text-secondary">Mengubah desain statis menjadi halaman web yang fungsional. Tantangan terbesar namun paling memuaskan!</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop relative" id="contact">
+<!-- Bottom Background Shader -->
+
+<div class="relative z-10 max-w-[800px] mx-auto px-gutter text-center">
+<div class="inline-block p-4 bg-tertiary/10 rounded-full text-tertiary mb-6">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">favorite</span>
+</div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6">Let's Create Something Together!</h2>
+<p class="text-body-lg text-secondary mb-12">Whether you want to talk about a musical collaboration, a coding project, or just say hi—I'm all ears!</p>
+<div class="flex flex-wrap justify-center gap-8 md:gap-16 mb-16">
+<a class="group flex flex-col items-center gap-3" href="#">
+<div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">photo_camera</span>
+</div>
+<span class="font-label-md text-label-md text-secondary">Instagram</span>
+</a>
+<a class="group flex flex-col items-center gap-3" href="#">
+<div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">play_circle</span>
+</div>
+<span class="font-label-md text-label-md text-secondary">YouTube</span>
+</a>
+<a class="group flex flex-col items-center gap-3" href="#">
+<div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">mail</span>
+</div>
+<span class="font-label-md text-label-md text-secondary">Email</span>
+</a>
+</div>
+<div class="glass-card p-1 rounded-full max-w-md mx-auto flex items-center pr-1 border border-primary-container">
+<input class="bg-transparent border-none focus:ring-0 px-6 py-3 flex-grow font-body-md text-on-surface" placeholder="Drop your email here..." type="email"/>
+<button class="bg-tertiary text-white px-6 py-3 rounded-full font-label-md text-label-md hover:opacity-90 transition-opacity">Submit</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full rounded-t-xl bg-surface-container-low dark:bg-surface-dim border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center py-16 px-gutter max-w-container-max mx-auto gap-base">
+<div class="space-y-2 text-center md:text-left">
+<div class="font-headline-sm text-headline-sm text-primary">Ruth Kintan</div>
+<div class="font-body-md text-body-md text-secondary">© 2024 Ruth Kintan. Crafted with rhythm and code.</div>
+</div>
+<div class="flex gap-8">
+<a class="text-secondary hover:text-tertiary hover:translate-y-[-2px] transition-all duration-200 font-body-md text-body-md" href="#">Instagram</a>
+<a class="text-secondary hover:text-tertiary hover:translate-y-[-2px] transition-all duration-200 font-body-md text-body-md" href="#">YouTube</a>
+<a class="text-secondary hover:text-tertiary hover:translate-y-[-2px] transition-all duration-200 font-body-md text-body-md" href="#">Email</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Carousel Logic
+        const track = document.getElementById('carousel');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        let index = 0;
+
+        function updateCarousel() {
+            const width = track.children[0].offsetWidth + 32; // width + gap
+            track.style.transform = `translateX(-${index * width}px)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (index < track.children.length - 1) {
+                index++;
+                updateCarousel();
+            } else {
+                index = 0;
+                updateCarousel();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (index > 0) {
+                index--;
+                updateCarousel();
+            } else {
+                index = track.children.length - 1;
+                updateCarousel();
+            }
+        });
+
+        // Window resize adjustment
+        window.addEventListener('resize', updateCarousel);
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>
